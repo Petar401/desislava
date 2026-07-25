@@ -1,0 +1,151 @@
+/* ===== Gift App — disco doll stage ===== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #1a0b24;
+  touch-action: none;              /* we handle all gestures ourselves */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  background: url("../assets/background.jpg") center bottom / cover no-repeat;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- Disco-ball music button ---- */
+#music-btn {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(30, 10, 45, 0.55);
+  backdrop-filter: blur(6px);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 0 12px rgba(255, 120, 220, 0.45);
+  transition: transform .2s ease, box-shadow .3s ease;
+}
+#music-btn:active { transform: scale(0.9); }
+#music-btn.playing {
+  box-shadow: 0 0 22px rgba(255, 120, 220, 0.9), 0 0 44px rgba(140, 120, 255, 0.5);
+}
+#music-btn.playing .ball {
+  display: inline-block;
+  animation: spinBall 3s linear infinite;
+}
+@keyframes spinBall { to { transform: rotate(360deg); } }
+
+/* ---- Hidden message ---- */
+#message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8vw;
+  background: radial-gradient(ellipse at center, rgba(30,8,40,0.55), rgba(15,4,22,0.85));
+  z-index: 30;
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+#message.hidden { opacity: 0; pointer-events: none; }
+#message p {
+  color: #ffe9fb;
+  font-size: clamp(22px, 5.5vw, 42px);
+  font-weight: 300;
+  text-align: center;
+  line-height: 1.5;
+  text-shadow:
+    0 0 14px rgba(255, 130, 230, 0.9),
+    0 0 40px rgba(190, 120, 255, 0.7);
+  animation: glowPulse 2.6s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 14px rgba(255,130,230,.9), 0 0 40px rgba(190,120,255,.7); }
+  50%      { text-shadow: 0 0 24px rgba(255,130,230,1),  0 0 70px rgba(190,120,255,.95); }
+}
+
+/* ---- Collector plaque ---- */
+#plaque {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 8px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 130, 0.55);
+  background: linear-gradient(160deg, rgba(60,40,10,.55), rgba(35,20,5,.65));
+  backdrop-filter: blur(4px);
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+#plaque::after {                    /* shimmer sweep */
+  content: "";
+  position: absolute;
+  top: 0; left: -80%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,240,200,.35), transparent);
+  animation: shimmer 4.5s ease-in-out infinite;
+}
+@keyframes shimmer { 30%, 100% { left: 130%; } }
+.plaque-line {
+  display: block;
+  font-size: clamp(12px, 3.2vw, 16px);
+  letter-spacing: .35em;
+  font-weight: 600;
+  color: #ffd98a;
+  text-shadow: 0 0 10px rgba(255, 200, 100, 0.6);
+}
+.plaque-sub {
+  display: block;
+  font-size: clamp(10px, 2.6vw, 13px);
+  letter-spacing: .18em;
+  font-style: italic;
+  color: #f3e2b8;
+  margin-top: 2px;
+}
+
+/* ---- Hint ---- */
+#hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px);
+  transform: translateX(-50%);
+  color: rgba(255, 235, 255, 0.85);
+  font-size: 13px;
+  letter-spacing: .12em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(30, 10, 45, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 15;
+  pointer-events: none;
+  animation: hintFloat 2.4s ease-in-out infinite;
+  transition: opacity 1s ease;
+}
+#hint.gone { opacity: 0; }
+@keyframes hintFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-5px); }
+}

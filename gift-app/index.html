@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For You ✨</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene"></canvas>
+
+    <!-- Music toggle (disco ball) -->
+    <button id="music-btn" aria-label="Toggle music" title="Music">
+      <span class="ball">🪩</span>
+    </button>
+
+    <!-- Hidden message overlay -->
+    <div id="message" class="hidden">
+      <p id="message-text"></p>
+    </div>
+
+    <!-- Collector plaque -->
+    <div id="plaque">
+      <span class="plaque-line">LIMITED EDITION</span>
+      <span class="plaque-sub">One of a Kind</span>
+    </div>
+
+    <!-- Hint shown on load -->
+    <div id="hint">drag&nbsp;·&nbsp;scroll&nbsp;·&nbsp;spin her around</div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
